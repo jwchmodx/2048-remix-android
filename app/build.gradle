@@ -1,0 +1,34 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.jaewon.remix2048'
+    compileSdk 34
+
+    signingConfigs {
+        release {
+            storeFile file("${rootProject.projectDir}/release-key.jks")
+            storePassword "remix2048release"
+            keyAlias "release"
+            keyPassword "remix2048release"
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.jaewon.remix2048"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+    buildTypes {
+        debug {}
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
